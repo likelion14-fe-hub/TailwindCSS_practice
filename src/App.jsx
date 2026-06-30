@@ -1,7 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isSee, setIsSee] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsSee(true);
+      return () => clearTimeout(timer);
+    }, 3000);
+  }, []);
 
   return (
     <div className="">
@@ -65,29 +72,47 @@ export default function App() {
             Tailwind가 제공하는 유틸리티 클래스로 생동감을 불어넣어 보세요.
           </p>
 
-          <div className="">
+          <div className="flex flex-col items-center gap-10">
             {/* TODO: animate-spin 적용 */}
-            <div className="">
-              <div className="">⏳</div>
+            {/* spin은 적용된 박스의 중심으로 360도 회전한다. 
+            즉 모래시계가 div가 모래시계보다 w나 h가 크다면 이상하게 회전한다. */}
+            <div className="flex justify-center items-center h-10 w-40 bg-green-100 rounded-2xl">
+              <div className="animate-spin cursor-pointer">⏳</div>
               <p>animate-spin</p>
             </div>
 
             {/* TODO: animate-pulse 적용 */}
-            <div className="">
-              <div className="">❤️</div>
-              <p>animate-pulse</p>
-            </div>
+            {isSee ? (
+              <div className="flex justify-center items-center h-10 w-40 bg-red-100 rounded-2xl animate-fadeIn">
+                <div className="">❤️</div>
+                <p>animate-pulse</p>
+              </div>
+            ) : (
+              <div className="flex justify-center items-center h-10 w-40 bg-gray-100 rounded-2xl animate-pulse gap-1">
+                <div className="bg-gray-300 w-5 h-5 rounded-2xl" />
+                <div className="bg-gray-300 w-25 h-5 rounded-2xl" />
+              </div>
+            )}
 
             {/* TODO: animate-bounce 적용 */}
-            <div className="">
-              <div className="">🦘</div>
+            <div className="flex justify-center items-center h-10 w-40 bg-amber-100 rounded-2xl">
+              <div className="animate-bounce">🦘</div>
               <p>animate-bounce</p>
             </div>
 
             {/* TODO: animate-ping 적용 */}
-            <div className="">
-              <div className="">🔔</div>
+            <div className="flex justify-center items-center h-10 w-40 bg-amber-200 rounded-2xl">
+              <div className="relative">
+                🔔
+                <div className="animate-ping absolute inset-0">🔔</div>
+              </div>
               <p>animate-ping</p>
+            </div>
+
+            {/* TODO: animate-wiggle 생성 후 적용 */}
+            <div className="flex justify-center items-center h-10 w-40 bg-blue-200 rounded-2xl">
+              <div className="animate-wiggle">🖐️</div>
+              <p>wiggle</p>
             </div>
           </div>
         </section>
